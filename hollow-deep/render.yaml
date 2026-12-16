@@ -3,6 +3,7 @@ services:
     name: hollow-deep
     runtime: node
     plan: free
+    rootDir: hollow-deep
     buildCommand: npm install
     startCommand: npm start
     envVars:
