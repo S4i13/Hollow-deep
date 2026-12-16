@@ -49,3 +49,11 @@ The APK is a signed Android wrapper (Trusted Web Activity) that launches the hos
 3. `bubblewrap build` → `app-release-signed.apk`.
 4. Put the package id and the key's SHA-256 fingerprint into `.well-known/assetlinks.json`, redeploy. **An immersive app will not launch if this check fails.**
 5. Sideload: enable developer mode, `adb install app-release-signed.apk`. For the Horizon Store: create the app in the Meta Developer Dashboard and upload the APK (bump the version code each upload).
+
+## Abandoned facility, flashlight, Hollow monkey (v0.3)
+- **Enter VR → loading screen → facility.** Leaving VR (or the desktop preview) shows the lobby. A glowing **EXIT** ring at the east end of the facility corridor returns to the lobby; a **FACILITY** ring on the lobby's west wall goes back in. Any map can declare `portals: [{ pos, r, to }]`.
+- **Flashlight:** right controller **B** toggles it (`src/player/Flashlight.js`; a warm SpotLight with soft shadows). The light always exists (intensity 0 when off) so toggling never causes a shader hitch.
+- **Facility** (`src/maps/facility.js`, ~14×12 m): reception, corridor, storage, generator room, lab, supply closet, server room. Darkness is the `AMBIENT` / `FOG` constants at the top. Body collides with walls and tall props (`map.constrain`), hands push off everything.
+- **Hollow monkey** (`src/avatars/HollowMonkey.js`): used in the facility via `map.playerModel = 'hollow'`; the classic monkey is untouched everywhere else. `createMonkey({ style: 'hollow' })`.
+- Performance knob: if the facility drops frames on Quest 2, set `castShadow = false` in `Flashlight.js`.
+- Multiplayer remote players only show in the lobby for now.
