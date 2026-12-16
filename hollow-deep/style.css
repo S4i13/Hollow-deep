@@ -1,8 +1,0 @@
-html,body{margin:0;height:100%;overflow:hidden;background:#1a1030;font-family:system-ui,sans-serif}
-canvas{display:block}
-#splash{position:fixed;left:50%;bottom:6%;transform:translateX(-50%);text-align:center;color:#fff;background:#1a1030cc;padding:18px 28px;border-radius:20px}
-#splash h1{margin:0 0 6px;font-size:clamp(28px,6vw,56px);letter-spacing:.08em;color:#ffd36b}
-#splash p{margin:0 0 14px;opacity:.85}
-#buttons{position:relative;height:50px}
-#buttons button{position:static!important;left:auto!important;bottom:auto!important;width:auto!important;transform:none!important;display:inline-block;padding:12px 28px;font-size:18px;border-radius:24px;border:2px solid #fff;background:#ff7a8a;color:#fff;cursor:pointer}
-.in-vr #splash{display:none}
